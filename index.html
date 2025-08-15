@@ -1,83 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Public IP Info & Location</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #f5f5f5;
-            text-align: center;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            color: #00d4ff;
-            margin-bottom: 20px;
-        }
-        #info {
-            margin-top: 20px;
-            padding: 20px;
-            display: inline-block;
-            background: #1e1e1e;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            min-width: 300px;
-            text-align: left;
-        }
-        .item {
-            margin: 8px 0;
-        }
-        .label {
-            font-weight: bold;
-            color: #00d4ff;
-        }
-        .value {
-            color: #fff;
-        }
-        img {
-            margin-top: 10px;
-            border: 2px solid #333;
-            border-radius: 5px;
-            background: #fff;
-        }
-        iframe {
-            margin-top: 15px;
-            border: none;
-            border-radius: 10px;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's My IP Address?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #0073aa;
+      color: white;
+      padding: 20px;
+      font-size: 1.5rem;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .ip {
+      font-size: 2.5rem;
+      color: #0073aa;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table th, table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    table th {
+      background-color: #f2f2f2;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+  </style>
 </head>
 <body>
-    <h1>🌍 Your Public IP & Location</h1>
-    <div id="info">Fetching your IP details...</div>
+  <header>What's My IP Address?</header>
 
-    <script>
-        fetch('https://ipapi.co/json/')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('info').innerHTML = `
-                    <div class="item"><span class="label">IP Address:</span> <span class="value">${data.ip}</span></div>
-                    <div class="item"><span class="label">ISP:</span> <span class="value">${data.org}</span></div>
-                    <div class="item"><span class="label">City:</span> <span class="value">${data.city}</span></div>
-                    <div class="item"><span class="label">Region:</span> <span class="value">${data.region}</span></div>
-                    <div class="item"><span class="label">Country:</span> <span class="value">${data.country_name} (${data.country_code})</span></div>
-                    <div class="item"><span class="label">Latitude:</span> <span class="value">${data.latitude}</span></div>
-                    <div class="item"><span class="label">Longitude:</span> <span class="value">${data.longitude}</span></div>
-                    <img src="https://flagcdn.com/80x60/${data.country_code.toLowerCase()}.png" alt="Flag of ${data.country_name}">
-                    <iframe
-                        height="300"
-                        src="https://www.google.com/maps?q=${data.latitude},${data.longitude}&z=14&output=embed"
-                        allowfullscreen>
-                    </iframe>
-                `;
-            })
-            .catch(() => {
-                document.getElementById('info').textContent = 'Unable to fetch IP details.';
-            });
-    </script>
+  <main>
+    <h1>Your Public IP Address</h1>
+    <div class="ip" id="ip">Loading...</div>
+
+    <table>
+      <tr><th>ISP</th><td id="isp">Loading...</td></tr>
+      <tr><th>City</th><td id="city">Loading...</td></tr>
+      <tr><th>Region</th><td id="region">Loading...</td></tr>
+      <tr><th>Country</th><td id="country">Loading...</td></tr>
+      <tr><th>Timezone</th><td id="timezone">Loading...</td></tr>
+      <tr><th>Browser</th><td id="browser"></td></tr>
+      <tr><th>Platform</th><td id="platform"></td></tr>
+    </table>
+  </main>
+
+  <footer>
+    &copy; 2025 My IP Page. All rights reserved.
+  </footer>
+
+  <script>
+    // Get IP and location
+    fetch('https://ipapi.co/json/')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('ip').textContent = data.ip;
+        document.getElementById('isp').textContent = data.org || 'N/A';
+        document.getElementById('city').textContent = data.city || 'N/A';
+        document.getElementById('region').textContent = data.region || 'N/A';
+        document.getElementById('country').textContent = data.country_name || 'N/A';
+        document.getElementById('timezone').textContent = data.timezone || 'N/A';
+      })
+      .catch(() => {
+        document.getElementById('ip').textContent = 'Error fetching IP';
+      });
+
+    // Browser & Platform info
+    document.getElementById('browser').textContent = navigator.userAgent;
+    document.getElementById('platform').textContent = navigator.platform;
+  </script>
 </body>
 </html>
